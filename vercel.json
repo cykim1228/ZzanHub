@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    { "source": "/zzannae-air", "destination": "/zzannae-air/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/zzannae-air/", "destination": "https://zzannae-air.vercel.app/" },
+    { "source": "/zzannae-air/:path*", "destination": "https://zzannae-air.vercel.app/:path*" }
+  ]
+}

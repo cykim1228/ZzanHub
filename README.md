@@ -1,0 +1,15 @@
+# 짠허브 (ZzanHub)
+
+짠짠이 만든 서비스를 한곳에 모은 첫 화면입니다. 서비스마다 저장소와 배포는 따로 두고, 이 저장소는 첫 화면과 주소 연결만 맡습니다.
+
+| 주소 | 서비스 | 저장소 |
+|---|---|---|
+| `/` | 짠허브 첫 화면 | 이 저장소 |
+| `/zzannae-air/` | 짠내항공 | [ZzannaeAir](https://github.com/cykim1228/ZzannaeAir) |
+| (준비 중) `/moyeorock` | 모여락 | [MoyeoRock](https://github.com/cykim1228/MoyeoRock) |
+
+## 서비스를 추가할 때
+
+1. 서비스는 자기 저장소에서 따로 배포합니다.
+2. `vercel.json`의 `rewrites`에 `/경로/:path*` → 그 서비스의 배포 주소를 추가합니다.
+3. `index.html`에 카드를 하나 추가합니다.
