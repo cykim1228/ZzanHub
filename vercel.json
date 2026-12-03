@@ -4,6 +4,8 @@
   ],
   "rewrites": [
     { "source": "/zzannae-air/", "destination": "https://zzannae-air.vercel.app/" },
-    { "source": "/zzannae-air/:path*", "destination": "https://zzannae-air.vercel.app/:path*" }
+    { "source": "/zzannae-air/:path*", "destination": "https://zzannae-air.vercel.app/:path*" },
+    { "source": "/moyeorock", "destination": "https://moyeo-rock.vercel.app/moyeorock" },
+    { "source": "/moyeorock/:path*", "destination": "https://moyeo-rock.vercel.app/moyeorock/:path*" }
   ]
 }
