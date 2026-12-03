@@ -7,6 +7,7 @@
 | `/` | 짠허브 첫 화면 | 이 저장소 |
 | `/zzannae-air/` | 짠내항공 | [ZzannaeAir](https://github.com/cykim1228/ZzannaeAir) |
 | `/moyeorock` | 모여락 | [MoyeoRock](https://github.com/cykim1228/MoyeoRock) |
+| `/meepick` | 미픽 | [MeePick](https://github.com/cykim1228/MeePick) |
 
 ## 서비스를 추가할 때
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>짠허브 — 짠짠이 만든 서비스 모음</title>
-<meta name="description" content="짠짠이 필요해서 만든 서비스를 한곳에 모았습니다. 약속 잡는 모여락, 일본 항공권 최저가 짠내항공.">
+<meta name="description" content="짠짠이 필요해서 만든 서비스를 한곳에 모았습니다. 약속 잡는 모여락, 일본 항공권 최저가 짠내항공, 보드게임 기록 미픽.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="짠허브">
 <meta property="og:locale" content="ko_KR">
@@ -16,12 +16,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="짠허브 — 짠짠이 만든 서비스 모음">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root {
     --bg: #faf7f2; --surface: #ffffff; --sunken: #f4efe6; --ink: #2d2a26; --sub: #6f6961; --faint: #a59e94; --line: #e8e2d8;
     --coral: #ff7a66; --coral-deep: #d9533f; --coral-soft: #ffe4de;
     --sky: #1f6fe5; --sky-deep: #1552b0; --sky-soft: #e2edff;
+    --terra: #c24e2b; --terra-deep: #9c3c1f; --terra-soft: #f8dccf;
     --yellow: #ffc83d; --yellow-soft: #fff2c8;
     --good: #1e8f5c; --on-tone: #ffffff;
     --shadow: 0 1px 2px rgba(45, 42, 38, .05), 0 12px 32px rgba(45, 42, 38, .08);
@@ -31,6 +34,7 @@
       --bg: #14120f; --surface: #1d1a16; --sunken: #25211c; --ink: #f1ece4; --sub: #a59e94; --faint: #756e64; --line: #322d26;
       --coral: #ff8f7d; --coral-deep: #ffb1a4; --coral-soft: #3a211c;
       --sky: #73a7ff; --sky-deep: #a9c8ff; --sky-soft: #1a2940;
+      --terra: #e58a63; --terra-deep: #f3b79c; --terra-soft: #3a2219;
       --yellow: #ffc83d; --yellow-soft: #3a3013;
       --good: #57d596; --on-tone: #14120f;
       --shadow: none;
@@ -71,6 +75,7 @@
   .btn:hover { transform: translateY(-2px); }
   .btn.coral { background: var(--coral); color: var(--on-tone); }
   .btn.sky { background: var(--sky); color: var(--on-tone); }
+  .btn.terra { background: var(--terra); color: var(--on-tone); }
   .btn.ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
 
   /* 첫 화면 오른쪽: 서비스 미리보기 두 장 */
@@ -103,13 +108,14 @@
   .section-head p { margin: 0; color: var(--sub); font-size: 14px; }
 
   /* 서비스 카드 */
-  .services { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .service { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
              overflow: hidden; box-shadow: var(--shadow); transition: transform .15s, border-color .15s; }
   .service:hover { transform: translateY(-4px); border-color: var(--tone); }
   .service:focus-visible { outline: 3px solid var(--tone); outline-offset: 3px; }
   .service.moyeo { --tone: var(--coral); --tone-deep: var(--coral-deep); --tone-soft: var(--coral-soft); }
   .service.air { --tone: var(--sky); --tone-deep: var(--sky-deep); --tone-soft: var(--sky-soft); }
+  .service.meepick { --tone: var(--terra); --tone-deep: var(--terra-deep); --tone-soft: var(--terra-soft); }
   .service-top { background: var(--tone-soft); padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .service-top .kind { font-size: 12.5px; font-weight: 800; color: var(--tone-deep); }
   .service-top .glyph { width: 46px; height: 46px; border-radius: 14px; background: var(--surface); display: grid; place-items: center; font-size: 22px; }
@@ -125,7 +131,7 @@
 
   /* 사이트맵 */
   .sitemap { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: grid;
-             grid-template-columns: repeat(3, 1fr); gap: 24px; }
+             grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
   .sitemap h3 { margin: 0 0 4px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
   .sitemap h3 i { width: 10px; height: 10px; border-radius: 3px; background: var(--dot); }
   .sitemap .about { margin: 0 0 12px; color: var(--sub); font-size: 13px; }
@@ -138,6 +144,10 @@
   .footer-inner { padding-top: 22px; padding-bottom: 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
                   color: var(--faint); font-size: 12.5px; }
 
+  @media (max-width: 1000px) {
+    .services { grid-template-columns: 1fr 1fr; }
+    .service.meepick { grid-column: 1 / -1; }
+  }
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 32px; gap: 28px; }
     h1 { font-size: 38px; }
@@ -168,10 +178,11 @@
     <div>
       <span class="eyebrow"><i aria-hidden="true"></i>짠짠이 만든 서비스 모음</span>
       <h1><span class="pop">짠!</span> 필요해서 만든 것들,<br><span class="under">한곳에</span> 모았어요</h1>
-      <p class="lede">친구들과 약속 잡을 때, 일본 항공권이 언제 싼지 궁금할 때. 직접 쓰려고 만든 서비스를 같이 쓰세요.</p>
+      <p class="lede">친구들과 약속 잡을 때, 일본 항공권이 언제 싼지 궁금할 때, 오늘 무슨 보드게임을 할지 고를 때. 직접 쓰려고 만든 서비스를 같이 쓰세요.</p>
       <div class="hero-actions">
         <a class="btn coral" href="/moyeorock">모여락에서 약속 잡기</a>
         <a class="btn sky" href="/zzannae-air/">짠내항공에서 최저가 보기</a>
+        <a class="btn terra" href="/meepick">미픽에서 보드게임 고르기</a>
       </div>
     </div>
 
@@ -230,6 +241,19 @@
             <span class="go">싼 날짜 찾으러 가기 <span aria-hidden="true">→</span></span>
           </div>
         </a>
+        <a class="service meepick" href="/meepick">
+          <div class="service-top"><span class="kind">보드게임 기록</span><span class="glyph" aria-hidden="true">🎲</span></div>
+          <div class="service-body">
+            <h3>미픽</h3>
+            <p>가진 보드게임 중에서 인원과 시간에 맞는 게임을 골라 주고, 누구와 무엇을 했는지 기록해요.</p>
+            <ul class="points">
+              <li>인원·시간·난이도로 오늘 할 게임 추천</li>
+              <li>플레이 기록과 명예의 전당</li>
+              <li>모임 피드와 일정은 회원 전용</li>
+            </ul>
+            <span class="go">게임 고르러 가기 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
       </div>
       <div class="soon">다음 서비스를 만들고 있어요.</div>
     </section>
@@ -262,6 +286,18 @@
             <li><a href="/zzannae-air/">최저가 보기 <span>/zzannae-air</span></a></li>
           </ul>
         </div>
+        <div style="--dot: var(--terra)">
+          <h3><i aria-hidden="true"></i>미픽</h3>
+          <p class="about">보드게임 기록</p>
+          <ul>
+            <li><a href="/meepick">오늘 뭐 할까 <span>/meepick</span></a></li>
+            <li><a href="/meepick/explore">게임 목록 <span>/meepick/explore</span></a></li>
+            <li><a href="/meepick/history">플레이 기록 <span>/meepick/history</span></a></li>
+            <li><a href="/meepick/hall-of-fame">명예의 전당 <span>/meepick/hall-of-fame</span></a></li>
+            <li><a href="/meepick/feed">모임 피드 (회원) <span>/meepick/feed</span></a></li>
+            <li><a href="/meepick/meetups">모임 일정 (회원) <span>/meepick/meetups</span></a></li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
@@ -269,7 +305,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span>만든 사람 짠짠</span>
-      <span>모여락 · 짠내항공</span>
+      <span>모여락 · 짠내항공 · 미픽</span>
     </div>
   </footer>
 </body>
