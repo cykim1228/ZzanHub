@@ -35,18 +35,19 @@
     --color-neutral: #0000000f; --color-overlay-hover: #0000000d;
     --color-border: #00000014; --color-border-emphasized: #d4d4d4;
     --color-info: #0074e2; --color-warning: #ffce2f; --color-text-success: #2f7d33;
-    /* 서비스마다 한 가지 색을 준다: 바탕 / 진한 채움 / 글자 */
-    --color-background-red: #ffc4be; --color-red: #c9303a; --color-text-red: #76000c;
-    --color-background-blue: #b9d7ff; --color-blue: #0074e2; --color-text-blue: #003978;
-    --color-background-orange: #ffc7a1; --color-orange: #c8601a; --color-text-orange: #622700;
-    --color-background-green: #bce0bb; --color-green: #198100; --color-text-green: #00490b;
+    /* 서비스마다 한 가지 색을 정해 두고, 그 서비스의 화면·아이콘·이 화면의 카드가 모두 같은 색을 쓴다.
+       모여락 코랄 / 짠내항공 파랑 / 미픽 바이올렛 / 짠딜 초록. 값: 그 색 / 그 색 위의 글자 / 옅은 바탕 위의 글자 */
+    --color-moyeo: #ff7a66; --color-on-moyeo: #ffffff; --color-text-moyeo: #b23a26;
+    --color-air: #1f6fe5; --color-on-air: #ffffff; --color-text-air: #1552b0;
+    --color-meepick: #6d4ae8; --color-on-meepick: #ffffff; --color-text-meepick: #4e31b8;
+    --color-deal: #1e8f5c; --color-on-deal: #ffffff; --color-text-deal: #166b45;
     --radius-inner: .375rem; --radius-element: .625rem; --radius-container: .75rem; --radius-page: 1.75rem; --radius-full: 9999px;
     --shadow-low: 0 2px 4px rgb(0 0 0 / 5%), 0 4px 8px rgb(0 0 0 / 10%);
     --shadow-med: 0 2px 4px rgb(0 0 0 / 5%), 0 4px 12px rgb(0 0 0 / 10%);
     --font-family-body: "Pretendard Variable", Pretendard, Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
     --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", monospace;
     --duration-fast: 125ms;
-    --tint: 42%;   /* 서비스 색을 카드 바탕에 섞는 정도 */
+    --tint: 16%;   /* 서비스 색을 카드 바탕에 섞는 정도 */
     --glow: .55;
   }
   @media (prefers-color-scheme: dark) {
@@ -57,13 +58,13 @@
       --color-neutral: #ffffff1a; --color-overlay-hover: #ffffff0d;
       --color-border: #ffffff1a; --color-border-emphasized: #525252;
       --color-info: #6d9cfe; --color-text-success: #90ca90;
-      --color-background-red: #5b2b28; --color-red: #ff705d; --color-text-red: #ffaea7;
-      --color-background-blue: #253c5a; --color-blue: #6d9cfe; --color-text-blue: #a1caff;
-      --color-background-orange: #503424; --color-orange: #df843f; --color-text-orange: #ffb37e;
-      --color-background-green: #2b422b; --color-green: #64af4c; --color-text-green: #90ca90;
+      --color-moyeo: #ff8f7d; --color-on-moyeo: #2b0d07; --color-text-moyeo: #ffb1a4;
+      --color-air: #73a7ff; --color-on-air: #0c1424; --color-text-air: #a9c8ff;
+      --color-meepick: #a692ff; --color-on-meepick: #1a1240; --color-text-meepick: #cabdff;
+      --color-deal: #57d596; --color-on-deal: #0c2417; --color-text-deal: #9be8c0;
       --shadow-low: 0 2px 4px rgb(0 0 0 / 25%), 0 4px 8px rgb(0 0 0 / 40%), inset 0 0 0 1px rgb(255 255 255 / 8%);
       --shadow-med: 0 2px 4px rgb(0 0 0 / 35%), 0 4px 12px rgb(0 0 0 / 50%), inset 0 0 0 1px rgb(255 255 255 / 12%);
-      --tint: 70%;
+      --tint: 22%;
       --glow: .16;
     }
   }
@@ -108,6 +109,12 @@
   .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .hero-actions .btn { min-width: 190px; height: 48px; }
   .hero-note { margin-top: 16px; font-size: 14px; color: var(--color-text-secondary); }
+  /* 서비스 아이콘 줄: 누르면 그 서비스로 바로 간다 */
+  .apps { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+  .apps a { display: grid; justify-items: center; gap: 8px; width: 76px; font-size: 13px; font-weight: 600; color: var(--color-text-secondary); }
+  .apps img { width: 60px; height: 60px; border-radius: 17px; box-shadow: var(--shadow-low); transition: transform var(--duration-fast); }
+  .apps a:hover { color: var(--color-text-primary); }
+  .apps a:hover img { transform: translateY(-3px); }
 
   /* 구역 */
   .section { padding-top: 36px; padding-bottom: 44px; }
@@ -124,38 +131,28 @@
   .service { display: flex; flex-direction: column; background: var(--color-background-card); border-radius: var(--radius-page); padding: 12px;
              box-shadow: var(--shadow-low); transition: transform var(--duration-fast), box-shadow var(--duration-fast); }
   .service:hover { transform: translateY(-3px); box-shadow: var(--shadow-med); }
-  .service.moyeo { --tone-bg: var(--color-background-red); --tone: var(--color-red); --tone-text: var(--color-text-red); }
-  .service.air { --tone-bg: var(--color-background-blue); --tone: var(--color-blue); --tone-text: var(--color-text-blue); }
-  .service.meepick { --tone-bg: var(--color-background-orange); --tone: var(--color-orange); --tone-text: var(--color-text-orange); }
-  .service.deal { --tone-bg: var(--color-background-green); --tone: var(--color-green); --tone-text: var(--color-text-green); }
+  .service.moyeo { --tone: var(--color-moyeo); --on-tone: var(--color-on-moyeo); --tone-text: var(--color-text-moyeo); }
+  .service.air { --tone: var(--color-air); --on-tone: var(--color-on-air); --tone-text: var(--color-text-air); }
+  .service.meepick { --tone: var(--color-meepick); --on-tone: var(--color-on-meepick); --tone-text: var(--color-text-meepick); }
+  .service.deal { --tone: var(--color-deal); --on-tone: var(--color-on-deal); --tone-text: var(--color-text-deal); }
+  .service { --tone-bg: color-mix(in srgb, var(--tone) var(--tint), var(--color-background-card)); }
 
-  /* 카드 위쪽: 그 서비스의 화면 예시 */
-  .preview { height: 208px; border-radius: calc(var(--radius-page) - 10px); display: grid; place-items: center; padding: 18px; overflow: hidden;
-             background: color-mix(in srgb, var(--tone-bg) var(--tint), var(--color-background-card)); }
-  .mock { width: min(100%, 300px); background: var(--color-background-card); border-radius: var(--radius-container); padding: 14px; box-shadow: var(--shadow-low); font-size: 12.5px; }
-  .mock-title { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
-  .mock-title small { font-weight: 500; color: var(--color-text-disabled); font-size: 11px; }
-  .rows li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--color-border); }
-  .rows li:first-child { border-top: 0; padding-top: 0; }
-  .rows li:last-child { padding-bottom: 0; }
-  .rows span { color: var(--color-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .rows b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .rows .low b { color: var(--color-text-success); }
-  .pill { flex: none; padding: 1px 8px; border-radius: var(--radius-full); font-size: 11px; font-weight: 600; background: var(--tone-bg); color: var(--tone-text); }
-  .heat { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-  .heat span { height: 22px; border-radius: 5px; background: var(--color-neutral); }
-  .heat .h1 { background: color-mix(in srgb, var(--tone) 22%, var(--color-background-card)); }
-  .heat .h2 { background: color-mix(in srgb, var(--tone) 55%, var(--color-background-card)); }
-  .heat .h3 { background: var(--tone); }
+  /* 카드 위쪽: 그 서비스의 실제 화면. 서비스 색을 옅게 깐 바탕 위에 화면을 얹고, 아래는 카드 밖으로 흘려 자른다 */
+  .preview { height: 232px; border-radius: calc(var(--radius-page) - 10px); padding: 22px 22px 0; overflow: hidden; background: var(--tone-bg); }
+  .preview img { display: block; width: 100%; height: auto; border-radius: var(--radius-container) var(--radius-container) 0 0; box-shadow: var(--shadow-med); }
 
   .service-body { padding: 18px 12px 10px; display: flex; flex-direction: column; flex: 1; }
-  .kind { align-self: flex-start; padding: 2px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; background: var(--tone-bg); color: var(--tone-text); }
-  .service h3 { margin-top: 10px; font-size: 24px; line-height: 1.35; letter-spacing: -.02em; font-weight: 600; }
-  .service-body > p { margin-top: 4px; color: var(--color-text-secondary); }
+  .service-head { display: flex; align-items: center; gap: 12px; }
+  .service-head img { width: 48px; height: 48px; border-radius: 14px; flex: none; }
+  .kind { display: block; font-size: 13px; font-weight: 600; color: var(--tone-text); }
+  .service h3 { font-size: 24px; line-height: 1.25; letter-spacing: -.02em; font-weight: 700; }
+  .service-body > p { margin-top: 12px; }
+  .service-body > p { color: var(--color-text-secondary); }
   .points { margin-top: 14px; display: grid; gap: 6px; flex: 1; align-content: start; }
   .points li { display: flex; gap: 9px; font-size: 14px; }
   .points li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--tone); margin-top: .58em; }
-  .go { margin-top: 18px; width: 100%; }
+  .service .go { margin-top: 18px; width: 100%; background: var(--tone); color: var(--on-tone); }
+  .service:hover .go { opacity: .9; }
   .soon { margin-top: 20px; border: 1px dashed var(--color-border-emphasized); border-radius: var(--radius-page); padding: 22px; text-align: center;
           color: var(--color-text-secondary); font-size: 14px; }
 
@@ -164,7 +161,7 @@
              display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 12px; }
   .sitemap > div { padding: 14px 14px 10px; }
   .sitemap h3 { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-  .sitemap h3 i { width: 10px; height: 10px; border-radius: 3px; background: var(--dot); }
+  .sitemap h3 img { width: 24px; height: 24px; border-radius: 7px; }
   .sitemap h3 small { font-weight: 400; font-size: 13px; color: var(--color-text-secondary); }
   .sitemap ul { margin-top: 8px; }
   .sitemap ul.cols { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 36px; }
@@ -214,6 +211,12 @@
       <a class="btn secondary" href="#sitemap">사이트맵</a>
     </div>
     <p class="hero-note">가입 없이 바로 쓸 수 있어요.</p>
+    <nav class="apps" aria-label="서비스 바로가기">
+      <a href="/moyeorock"><img src="icons/moyeorock.png" alt="" width="60" height="60">모여락</a>
+      <a href="/zzannae-air/"><img src="icons/zzannae-air.svg" alt="" width="60" height="60">짠내항공</a>
+      <a href="/meepick"><img src="icons/meepick.png" alt="" width="60" height="60">미픽</a>
+      <a href="/zzandeal/"><img src="icons/zzandeal.svg" alt="" width="60" height="60">짠딜</a>
+    </nav>
   </header>
 
   <main>
@@ -221,20 +224,9 @@
       <div class="showcase">
         <div class="services">
           <a class="service moyeo" href="/moyeorock">
-            <div class="preview" aria-hidden="true">
-              <div class="mock">
-                <div class="mock-title">모두 되는 시간 <small>화면 예시</small></div>
-                <div class="heat">
-                  <span></span><span class="h1"></span><span class="h1"></span><span></span><span class="h2"></span><span class="h1"></span><span></span>
-                  <span class="h1"></span><span class="h2"></span><span class="h3"></span><span class="h2"></span><span class="h3"></span><span class="h2"></span><span class="h1"></span>
-                  <span></span><span class="h2"></span><span class="h3"></span><span class="h3"></span><span class="h3"></span><span class="h1"></span><span></span>
-                  <span></span><span class="h1"></span><span class="h2"></span><span class="h1"></span><span class="h2"></span><span></span><span></span>
-                </div>
-              </div>
-            </div>
+            <div class="preview"><img src="shots/moyeorock.webp" alt="모여락 첫 화면" width="800" height="640" loading="lazy"></div>
             <div class="service-body">
-              <span class="kind">약속 잡기</span>
-              <h3>모여락</h3>
+              <div class="service-head"><img src="icons/moyeorock.png" alt="" width="48" height="48"><div><h3>모여락</h3><span class="kind">약속 잡기</span></div></div>
               <p>링크 하나로 모두의 가능한 시간을 모아, 다 같이 모이기 좋은 때를 찾아줘요.</p>
               <ul class="points">
                 <li>가입 없이 링크만 공유하면 끝</li>
@@ -246,20 +238,9 @@
           </a>
 
           <a class="service air" href="/zzannae-air/">
-            <div class="preview" aria-hidden="true">
-              <div class="mock">
-                <div class="mock-title">싼 일정부터 <small>화면 예시</small></div>
-                <ul class="rows">
-                  <li class="low"><span>후쿠오카 · 2박</span><b>19만 원대</b></li>
-                  <li><span>오사카 · 3박</span><b>20만 원대</b></li>
-                  <li><span>기타큐슈 · 4박</span><b>22만 원대</b></li>
-                  <li><span>도쿄 · 2박</span><b>26만 원대</b></li>
-                </ul>
-              </div>
-            </div>
+            <div class="preview"><picture><source srcset="shots/zzannae-air-dark.webp" media="(prefers-color-scheme: dark)"><img src="shots/zzannae-air-light.webp" alt="짠내항공의 달력으로 보는 최저가 화면" width="800" height="640" loading="lazy"></picture></div>
             <div class="service-body">
-              <span class="kind">일본 항공권</span>
-              <h3>짠내항공</h3>
+              <div class="service-head"><img src="icons/zzannae-air.svg" alt="" width="48" height="48"><div><h3>짠내항공</h3><span class="kind">일본 항공권</span></div></div>
               <p>인천·김포에서 일본으로. 숙박 일수와 날짜만 고르면 가장 싼 왕복 일정부터 보여줘요.</p>
               <ul class="points">
                 <li>도쿄·오사카부터 소도시까지 17개 노선</li>
@@ -271,20 +252,9 @@
           </a>
 
           <a class="service meepick" href="/meepick">
-            <div class="preview" aria-hidden="true">
-              <div class="mock">
-                <div class="mock-title">오늘 뭐 할까 <small>화면 예시</small></div>
-                <ul class="rows">
-                  <li><span>전략 게임 · 60분</span><span class="pill">4명에 딱</span></li>
-                  <li><span>파티 게임 · 20분</span><span class="pill">4명 추천</span></li>
-                  <li><span>협력 게임 · 45분</span><span class="pill">안 해본 게임</span></li>
-                  <li><span>카드 게임 · 30분</span><span class="pill">4명 추천</span></li>
-                </ul>
-              </div>
-            </div>
+            <div class="preview"><picture><source srcset="shots/meepick-dark.webp" media="(prefers-color-scheme: dark)"><img src="shots/meepick-light.webp" alt="미픽의 게임 목록 화면" width="800" height="640" loading="lazy"></picture></div>
             <div class="service-body">
-              <span class="kind">보드게임 기록</span>
-              <h3>미픽</h3>
+              <div class="service-head"><img src="icons/meepick.png" alt="" width="48" height="48"><div><h3>미픽</h3><span class="kind">보드게임 기록</span></div></div>
               <p>가진 보드게임 중에서 인원과 시간에 맞는 게임을 골라 주고, 누구와 무엇을 했는지 기록해요.</p>
               <ul class="points">
                 <li>인원·시간·난이도로 오늘 할 게임 추천</li>
@@ -296,20 +266,9 @@
           </a>
 
           <a class="service deal" href="/zzandeal/">
-            <div class="preview" aria-hidden="true">
-              <div class="mock">
-                <div class="mock-title">새 핫딜 <small>화면 예시</small></div>
-                <ul class="rows">
-                  <li><span>NVMe SSD 1TB</span><b>8만 원대</b></li>
-                  <li><span>닭가슴살 3kg</span><b>2만 원대</b></li>
-                  <li><span>무선 이어폰</span><b>5만 원대</b></li>
-                  <li><span>키워드 알림 · SSD</span><span class="pill">새 글</span></li>
-                </ul>
-              </div>
-            </div>
+            <div class="preview"><picture><source srcset="shots/zzandeal-dark.webp" media="(prefers-color-scheme: dark)"><img src="shots/zzandeal-light.webp" alt="짠딜의 핫딜 목록 화면" width="800" height="640" loading="lazy"></picture></div>
             <div class="service-body">
-              <span class="kind">핫딜 모음</span>
-              <h3>짠딜</h3>
+              <div class="service-head"><img src="icons/zzandeal.svg" alt="" width="48" height="48"><div><h3>짠딜</h3><span class="kind">핫딜 모음</span></div></div>
               <p>핫딜 게시판에 올라온 새 글을 한곳에 모아 보여주고, 기다리던 물건이 올라오면 알려 줘요.</p>
               <ul class="points">
                 <li>뽐뿌·루리웹·퀘이사존·에펨코리아 핫딜</li>
@@ -330,33 +289,33 @@
         <p>짠짠 서비스의 모든 화면이에요.</p>
       </div>
       <div class="sitemap">
-        <div style="--dot: var(--color-text-primary)">
-          <h3><i aria-hidden="true"></i>짠허브 <small>서비스 모음</small></h3>
+        <div>
+          <h3><img src="logo.svg" alt="" width="24" height="24">짠허브 <small>서비스 모음</small></h3>
           <ul>
             <li><a href="/">첫 화면 <span>/</span></a></li>
           </ul>
         </div>
-        <div style="--dot: var(--color-red)">
-          <h3><i aria-hidden="true"></i>모여락 <small>약속 잡기</small></h3>
+        <div>
+          <h3><img src="icons/moyeorock.png" alt="" width="24" height="24">모여락 <small>약속 잡기</small></h3>
           <ul>
             <li><a href="/moyeorock">소개 <span>/moyeorock</span></a></li>
             <li><a href="/moyeorock/new">약속 만들기 <span>/moyeorock/new</span></a></li>
           </ul>
         </div>
-        <div style="--dot: var(--color-blue)">
-          <h3><i aria-hidden="true"></i>짠내항공 <small>일본 항공권 최저가</small></h3>
+        <div>
+          <h3><img src="icons/zzannae-air.svg" alt="" width="24" height="24">짠내항공 <small>일본 항공권 최저가</small></h3>
           <ul>
             <li><a href="/zzannae-air/">최저가 보기 <span>/zzannae-air</span></a></li>
           </ul>
         </div>
-        <div style="--dot: var(--color-green)">
-          <h3><i aria-hidden="true"></i>짠딜 <small>핫딜 모아 보기</small></h3>
+        <div>
+          <h3><img src="icons/zzandeal.svg" alt="" width="24" height="24">짠딜 <small>핫딜 모아 보기</small></h3>
           <ul>
             <li><a href="/zzandeal/">핫딜 목록 <span>/zzandeal</span></a></li>
           </ul>
         </div>
-        <div style="--dot: var(--color-orange); grid-column: 1 / -1">
-          <h3><i aria-hidden="true"></i>미픽 <small>보드게임 기록</small></h3>
+        <div style="grid-column: 1 / -1">
+          <h3><img src="icons/meepick.png" alt="" width="24" height="24">미픽 <small>보드게임 기록</small></h3>
           <ul class="cols">
             <li><a href="/meepick">오늘 뭐 할까 <span>/meepick</span></a></li>
             <li><a href="/meepick/explore">게임 목록 <span>/meepick/explore</span></a></li>

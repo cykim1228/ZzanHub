@@ -7,9 +7,9 @@
     { "source": "/zzannae-air/", "destination": "https://zzannae-air.vercel.app/" },
     { "source": "/zzannae-air/:path*", "destination": "https://zzannae-air.vercel.app/:path*" },
     { "source": "/moyeorock", "destination": "https://moyeo-rock.vercel.app/moyeorock" },
-    { "source": "/moyeorock/:path*", "destination": "https://moyeo-rock.vercel.app/moyeorock/:path*" },
+    { "source": "/moyeorock/(.*)", "destination": "https://moyeo-rock.vercel.app/moyeorock/$1" },
     { "source": "/meepick", "destination": "https://mee-pick.vercel.app/meepick" },
-    { "source": "/meepick/:path*", "destination": "https://mee-pick.vercel.app/meepick/:path*" },
+    { "source": "/meepick/(.*)", "destination": "https://mee-pick.vercel.app/meepick/$1" },
     { "source": "/zzandeal/", "destination": "https://zzan-deal.vercel.app/" },
     { "source": "/zzandeal/:path*", "destination": "https://zzan-deal.vercel.app/:path*" }
   ]
