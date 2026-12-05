@@ -141,6 +141,72 @@
   .preview { height: 232px; border-radius: calc(var(--radius-page) - 10px); padding: 22px 22px 0; overflow: hidden; background: var(--tone-bg); }
   .preview img { display: block; width: 100%; height: auto; border-radius: var(--radius-container) var(--radius-container) 0 0; box-shadow: var(--shadow-med); }
 
+  /* 화면을 그대로 찍어 넣으면 글자가 빽빽한 게시판처럼 보인다. 그 서비스가 해 주는 일 하나를 골라 작은 장면으로 그린다(숫자는 예시). */
+  .scene { position: relative; padding: 18px; display: flex; align-items: center; gap: 14px; font-size: 12.5px; line-height: 1.35; user-select: none;
+           background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--tone) 22%, transparent), transparent 60%), var(--tone-bg); }
+  .sc-card { background: var(--color-background-card); border-radius: 18px; box-shadow: var(--shadow-med); padding: 14px 16px; min-width: 0; }
+  .sc-eyebrow { display: block; font-size: 11.5px; font-weight: 700; color: var(--tone-text); letter-spacing: .01em; }
+  .sc-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .sc-chips span { padding: 3px 9px; border-radius: 999px; background: var(--color-neutral); font-weight: 600; font-size: 11.5px; white-space: nowrap; }
+  .sc-chips .on { background: var(--tone); color: var(--on-tone); }
+  .sc-note { position: absolute; right: 14px; bottom: 9px; font-size: 10.5px; color: var(--color-text-disabled); }
+
+  /* 짠내항공: 가장 싼 왕복 한 장 + 날짜별 가격 달력 */
+  .sc-fare { flex: 1.05; transform: rotate(-2deg); }
+  .sc-route { margin-top: 4px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .sc-route i { flex: 1; max-width: 46px; height: 0; border-top: 2px dashed var(--color-border-emphasized); position: relative; }
+  .sc-route i::after { content: "✈"; position: absolute; right: -4px; top: -11px; font-style: normal; font-size: 13px; color: var(--tone-text); }
+  .sc-price { margin-top: 6px; font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+  .sc-price small { font-size: 14px; font-weight: 600; margin-left: 2px; }
+  .sc-cal { flex: 1; transform: rotate(1.5deg) translateY(6px); padding: 12px; }
+  .sc-cal-head { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 13px; }
+  .sc-cal-head span { font-weight: 500; font-size: 11px; color: var(--color-text-secondary); }
+  .sc-cal-grid { margin-top: 8px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .sc-cal-grid i { aspect-ratio: 1; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 600;
+                   color: var(--color-text-secondary); background: color-mix(in srgb, var(--tone) calc(var(--p, 0) * 1%), var(--color-neutral)); }
+  .sc-cal-grid i.best { background: var(--tone); color: var(--on-tone); font-weight: 800; box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 30%, transparent); }
+
+  /* 미픽: 오늘 모인 사람과 조건 → 추천된 게임 카드 */
+  .sc-ask { flex: .8; transform: rotate(-1.5deg); }
+  .sc-ask b.q { display: block; margin-top: 3px; font-size: 19px; font-weight: 800; letter-spacing: -.03em; }
+  .sc-faces { display: flex; margin-top: 10px; }
+  .sc-faces span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 12px;
+                   background: var(--tone); color: var(--on-tone); border: 2px solid var(--color-background-card); margin-left: -8px; }
+  .sc-faces span:first-child { margin-left: 0; }
+  .sc-faces span:last-child { background: var(--color-background-muted); color: var(--color-text-secondary); }
+  .sc-games { flex: 1.3; position: relative; align-self: stretch; }
+  .sc-game { position: absolute; width: 37%; top: 50%; left: 50%; background: var(--color-background-card); border-radius: 16px; box-shadow: var(--shadow-med);
+             padding: 7px 7px 10px; transform: translate(-50%, -50%) rotate(var(--r)) translateX(var(--x)); }
+  .sc-game .cover { aspect-ratio: 1.15; border-radius: 11px; display: grid; place-items: center; background: var(--bg); }
+  .sc-game .cover svg { width: 46%; height: auto; }
+  .sc-game b { display: block; margin-top: 7px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sc-game small { display: block; font-size: 10.5px; color: var(--color-text-secondary); white-space: nowrap; }
+  .sc-game em { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); font-style: normal; white-space: nowrap; font-size: 10.5px; font-weight: 800;
+                padding: 3px 9px; border-radius: 999px; background: var(--tone); color: var(--on-tone); box-shadow: var(--shadow-low); }
+
+  /* 짠딜: 여러 게시판 → 한 장의 핫딜 + 키워드 알림 */
+  .sc-srcs { display: grid; gap: 7px; flex: none; }
+  .sc-srcs span { padding: 5px 11px; border-radius: 999px; background: var(--color-background-card); box-shadow: var(--shadow-low); font-weight: 600; font-size: 11.5px;
+                  display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .sc-srcs span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--tone)); }
+  .sc-flow { flex: none; width: 26px; height: 2px; border-top: 2px dashed color-mix(in srgb, var(--tone) 55%, transparent); position: relative; }
+  .sc-flow::after { content: ""; position: absolute; right: -2px; top: -6px; border: 5px solid transparent; border-left-color: var(--tone); }
+  .sc-deal { flex: 1; position: relative; transform: rotate(1.5deg); }
+  .sc-deal::before, .sc-deal::after { content: ""; position: absolute; inset: 0; border-radius: 18px; background: var(--color-background-card); z-index: -1; opacity: .6; transform: translateY(9px) scale(.95); }
+  .sc-deal::after { opacity: .35; transform: translateY(17px) scale(.9); }
+  .sc-deal b { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sc-deal .sc-price { font-size: 26px; }
+  .sc-toast { position: absolute; right: 12px; top: 12px; display: flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; border-radius: 999px;
+              background: var(--tone); color: var(--on-tone); box-shadow: var(--shadow-med); font-size: 11.5px; font-weight: 700; transform: rotate(3deg); white-space: nowrap; }
+  .sc-toast i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--on-tone) 22%, transparent); font-style: normal; font-size: 11px; }
+  .scene.deal-scene { padding-top: 42px; }
+  @media (max-width: 480px) {
+    .sc-srcs span:nth-child(n+4) { display: none; } .scene { gap: 10px; padding: 14px; } .sc-price { font-size: 25px; }
+    .sc-ask b.q { font-size: 16px; white-space: nowrap; } .sc-ask .sc-chips span:nth-child(3) { display: none; }
+    .sc-game { width: 47%; } .sc-game:nth-child(2) { display: none; }
+    .sc-game:nth-child(1) { --x: -50% !important; --r: -7deg !important; } .sc-game:nth-child(3) { --x: 46% !important; --r: 5deg !important; }
+  }
+
   .service-body { padding: 18px 12px 10px; display: flex; flex-direction: column; flex: 1; }
   .service-head { display: flex; align-items: center; gap: 12px; }
   .service-head img { width: 48px; height: 48px; border-radius: 14px; flex: none; }
@@ -238,7 +304,19 @@
           </a>
 
           <a class="service air" href="/zzannae-air/">
-            <div class="preview"><picture><source srcset="shots/zzannae-air-dark.webp" media="(prefers-color-scheme: dark)"><img src="shots/zzannae-air-light.webp" alt="짠내항공의 달력으로 보는 최저가 화면" width="800" height="640" loading="lazy"></picture></div>
+            <div class="preview scene" role="img" aria-label="짠내항공 예시. 가장 싼 왕복 일정 한 장과 날짜별 가격 달력">
+              <div class="sc-card sc-fare" aria-hidden="true">
+                <span class="sc-eyebrow">가장 싼 왕복</span>
+                <div class="sc-route">인천 <i></i> 오사카</div>
+                <div class="sc-price">118,400<small>원</small></div>
+                <div class="sc-chips"><span>3박 4일</span><span class="on">평균보다 −27%</span></div>
+              </div>
+              <div class="sc-card sc-cal" aria-hidden="true">
+                <div class="sc-cal-head">3월 <span>쌀수록 진하게</span></div>
+                <div class="sc-cal-grid"><i style="--p:14">3</i><i style="--p:18">4</i><i style="--p:40">5</i><i style="--p:62">6</i><i style="--p:30">7</i><i style="--p:8">8</i><i style="--p:12">9</i><i style="--p:22">10</i><i style="--p:48">11</i><i class="best" style="--p:70">12</i><i style="--p:55">13</i><i style="--p:26">14</i><i style="--p:6">15</i><i style="--p:10">16</i><i style="--p:16">17</i><i style="--p:34">18</i><i style="--p:52">19</i><i style="--p:38">20</i><i style="--p:20">21</i><i style="--p:4">22</i><i style="--p:9">23</i></div>
+              </div>
+              <span class="sc-note" aria-hidden="true">예시 화면</span>
+            </div>
             <div class="service-body">
               <div class="service-head"><img src="icons/zzannae-air.svg" alt="" width="48" height="48"><div><h3>짠내항공</h3><span class="kind">일본 항공권</span></div></div>
               <p>인천·김포에서 일본으로. 숙박 일수와 날짜만 고르면 가장 싼 왕복 일정부터 보여줘요.</p>
@@ -252,7 +330,19 @@
           </a>
 
           <a class="service meepick" href="/meepick">
-            <div class="preview"><picture><source srcset="shots/meepick-dark.webp" media="(prefers-color-scheme: dark)"><img src="shots/meepick-light.webp" alt="미픽의 게임 목록 화면" width="800" height="640" loading="lazy"></picture></div>
+            <div class="preview scene" role="img" aria-label="미픽 예시. 오늘 모인 사람과 조건을 고르면 맞는 게임을 추천">
+              <div class="sc-card sc-ask" aria-hidden="true">
+                <span class="sc-eyebrow">오늘의 모임</span>
+                <b class="q">오늘 뭐 할까?</b>
+                <div class="sc-faces"><span>짠</span><span>쿵</span><span>쿨</span><span>+1</span></div>
+                <div class="sc-chips"><span class="on">4명</span><span class="on">1시간</span><span>가볍게</span></div>
+              </div>
+              <div class="sc-games" aria-hidden="true">
+                <div class="sc-game" style="--r:-9deg;--x:-90%;--bg:#ffe1a8;color:#8a5a00"><div class="cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="6" width="10" height="14" rx="2" transform="rotate(-10 9 13)"/><rect x="10" y="4.5" width="10" height="14" rx="2" transform="rotate(8 15 11.5)"/></svg></div><b style="color:var(--color-text-primary)">카드 게임</b><small>2~5인 · 30분</small></div>
+                <div class="sc-game" style="--r:9deg;--x:90%;--bg:#bfe6d0;color:#17633f"><div class="cover"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a3 3 0 0 0-3 3c0 .9.4 1.7 1 2.200C6.500 8.400 3 9.800 3 11.700c0 1 1.200 1.300 2.500 1.200L3.800 20a1 1 0 0 0 1 1.300h4.300a1 1 0 0 0 .900-.600L12 16.500l2 4.200a1 1 0 0 0 .900.600h4.300a1 1 0 0 0 1-1.300l-1.700-7.100c1.300.100 2.500-.200 2.500-1.200 0-1.900-3.500-3.300-7-4 .600-.500 1-1.300 1-2.200a3 3 0 0 0-3-3z"/></svg></div><b style="color:var(--color-text-primary)">전략 게임</b><small>2~4인 · 60분</small></div>
+                <div class="sc-game" style="--r:-1deg;--x:0%;--bg:color-mix(in srgb, var(--tone) 26%, #fff);color:var(--color-meepick)"><em>4인 베스트</em><div class="cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.6" cy="8.6" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.4" cy="15.4" r="1.4" fill="currentColor" stroke="none"/></svg></div><b style="color:var(--color-text-primary)">파티 게임</b><small>3~8인 · 20분</small></div>
+              </div>
+            </div>
             <div class="service-body">
               <div class="service-head"><img src="icons/meepick.png" alt="" width="48" height="48"><div><h3>미픽</h3><span class="kind">보드게임 기록</span></div></div>
               <p>가진 보드게임 중에서 인원과 시간에 맞는 게임을 골라 주고, 누구와 무엇을 했는지 기록해요.</p>
@@ -266,7 +356,18 @@
           </a>
 
           <a class="service deal" href="/zzandeal/">
-            <div class="preview"><picture><source srcset="shots/zzandeal-dark.webp" media="(prefers-color-scheme: dark)"><img src="shots/zzandeal-light.webp" alt="짠딜의 핫딜 목록 화면" width="800" height="640" loading="lazy"></picture></div>
+            <div class="preview scene deal-scene" role="img" aria-label="짠딜 예시. 여러 게시판의 핫딜을 한곳에 모으고 키워드 알림을 보냄">
+              <div class="sc-srcs" aria-hidden="true"><span style="--dot:#5b8def">뽐뿌</span><span style="--dot:#e2574c">루리웹</span><span style="--dot:#f0a030">퀘이사존</span><span style="--dot:#3aa675">에펨코리아</span></div>
+              <i class="sc-flow" aria-hidden="true"></i>
+              <div class="sc-card sc-deal" aria-hidden="true">
+                <span class="sc-eyebrow">방금 올라온 핫딜</span>
+                <b>27인치 QHD 모니터</b>
+                <div class="sc-price">189,000<small>원</small></div>
+                <div class="sc-chips"><span>무료배송</span><span>추천 128</span></div>
+              </div>
+              <div class="sc-toast" aria-hidden="true"><i>🔔</i>‘모니터’ 새 글 알림</div>
+              <span class="sc-note" aria-hidden="true">예시 화면</span>
+            </div>
             <div class="service-body">
               <div class="service-head"><img src="icons/zzandeal.svg" alt="" width="48" height="48"><div><h3>짠딜</h3><span class="kind">핫딜 모음</span></div></div>
               <p>핫딜 게시판에 올라온 새 글을 한곳에 모아 보여주고, 기다리던 물건이 올라오면 알려 줘요.</p>
