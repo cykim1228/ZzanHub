@@ -10,7 +10,7 @@
     { "source": "/moyeorock/:path*", "destination": "https://moyeo-rock.vercel.app/moyeorock/:path*" },
     { "source": "/meepick", "destination": "https://mee-pick.vercel.app/meepick" },
     { "source": "/meepick/:path*", "destination": "https://mee-pick.vercel.app/meepick/:path*" },
-    { "source": "/zzandeal/", "destination": "https://zzandeal.vercel.app/" },
-    { "source": "/zzandeal/:path*", "destination": "https://zzandeal.vercel.app/:path*" }
+    { "source": "/zzandeal/", "destination": "https://zzan-deal.vercel.app/" },
+    { "source": "/zzandeal/:path*", "destination": "https://zzan-deal.vercel.app/:path*" }
   ]
 }
