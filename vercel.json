@@ -1,16 +1,71 @@
 {
   "redirects": [
-    { "source": "/zzannae-air", "destination": "/zzannae-air/", "permanent": false },
-    { "source": "/zzandeal", "destination": "/zzandeal/", "permanent": false }
+    {
+      "source": "/zzannae-air",
+      "destination": "/zzannae-air/",
+      "permanent": false
+    },
+    {
+      "source": "/zzandeal",
+      "destination": "/zzandeal/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/zzannae-air/", "destination": "https://zzannae-air.vercel.app/" },
-    { "source": "/zzannae-air/:path*", "destination": "https://zzannae-air.vercel.app/:path*" },
-    { "source": "/moyeorock", "destination": "https://moyeo-rock.vercel.app/moyeorock" },
-    { "source": "/moyeorock/(.*)", "destination": "https://moyeo-rock.vercel.app/moyeorock/$1" },
-    { "source": "/meepick", "destination": "https://mee-pick.vercel.app/meepick" },
-    { "source": "/meepick/(.*)", "destination": "https://mee-pick.vercel.app/meepick/$1" },
-    { "source": "/zzandeal/", "destination": "https://zzan-deal.vercel.app/" },
-    { "source": "/zzandeal/:path*", "destination": "https://zzan-deal.vercel.app/:path*" }
+    {
+      "source": "/zzannae-air/",
+      "destination": "https://zzannae-air.vercel.app/"
+    },
+    {
+      "source": "/zzannae-air/:path*",
+      "destination": "https://zzannae-air.vercel.app/:path*"
+    },
+    {
+      "source": "/moyeorock",
+      "destination": "https://moyeo-rock.vercel.app/moyeorock"
+    },
+    {
+      "source": "/moyeorock/(.*)",
+      "destination": "https://moyeo-rock.vercel.app/moyeorock/$1"
+    },
+    {
+      "source": "/meepick",
+      "destination": "https://mee-pick.vercel.app/meepick"
+    },
+    {
+      "source": "/meepick/(.*)",
+      "destination": "https://mee-pick.vercel.app/meepick/$1"
+    },
+    {
+      "source": "/zzandeal/",
+      "destination": "https://zzan-deal.vercel.app/"
+    },
+    {
+      "source": "/zzandeal/:path*",
+      "destination": "https://zzan-deal.vercel.app/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
   ]
 }
